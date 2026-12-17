@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" class="dark"> <!-- Defaulting to dark mode to match Kick -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KickScroll Settings</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="popup-wrapper">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="brand">
+                <img src="icons/kick_icon.png" alt="KickScroll" class="logo">
+                <h1 class="title">KickScroll</h1>
+            </div>
+            <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                <!-- Moon Icon (Shows in Light Mode) -->
+                <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <!-- Sun Icon (Shows in Dark Mode) -->
+                <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Main Content Section -->
+        <main class="content">
+            <!-- Scroll Activation Setting -->
+            <section class="setting-group">
+                <div class="group-header">
+                    <h2>Scroll Activation</h2>
+                    <p>Which button to hold while scrolling.</p>
+                </div>
+                
+                <div class="radio-group">
+                    <label class="radio-card">
+                        <input type="radio" name="mouseButton" value="right">
+                        <span class="card-content">
+                            <span class="card-title">Right Click</span>
+                            <span class="card-desc">Hold right click & scroll</span>
+                        </span>
+                        <div class="radio-indicator"></div>
+                    </label>
+
+                    <label class="radio-card">
+                        <input type="radio" name="mouseButton" value="left">
+                        <span class="card-content">
+                            <span class="card-title">Left Click</span>
+                            <span class="card-desc">Hold left click & scroll</span>
+                        </span>
+                        <div class="radio-indicator"></div>
+                    </label>
+
+                    <label class="radio-card">
+                        <input type="radio" name="mouseButton" value="none">
+                        <span class="card-content">
+                            <span class="card-title">No Button</span>
+                            <span class="card-desc">Scroll anywhere on player</span>
+                        </span>
+                        <div class="radio-indicator"></div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Display Setting -->
+            <section class="setting-group">
+                <div class="group-header">
+                    <h2>Display Option</h2>
+                </div>
+                
+                <label class="toggle-card">
+                    <span class="card-content">
+                        <span class="card-title">Volume Percentage</span>
+                        <span class="card-desc">Show UI when adjusting</span>
+                    </span>
+                    <div class="toggle-switch-wrapper">
+                        <input type="checkbox" id="showPercentage" class="toggle-input">
+                        <span class="toggle-slider"></span>
+                    </div>
+                </label>
+            </section>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="footer">
+            <button class="save-button" id="saveSettings">
+                <span class="btn-text">Save Changes</span>
+            </button>
+        </footer>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

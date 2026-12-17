@@ -1,0 +1,289 @@
+/* --- CSS Variables for Theming --- */
+:root {
+  /* Light Theme */
+  --bg-main: #f9fafb;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f3f4f6;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+  --accent-color: #22c55e; /* Better contrast for light mode */
+  --accent-hover: #16a34a;
+  --btn-text: #ffffff;
+}
+
+html.dark {
+  /* Dark Theme (Kick Brand Style) */
+  --bg-main: #0b0e0f;
+  --bg-surface: #141718;
+  --bg-surface-hover: #1a1d1e;
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  --border-color: #23282a;
+  --accent-color: #53fc18; /* Kick Green */
+  --accent-hover: #45db12;
+  --btn-text: #000000;
+}
+
+/* --- Global Reset & Base Styles --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 340px;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+.popup-wrapper {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* --- Header --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+  transition: border-color 0.3s ease;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+/* Toggle icon display based on theme */
+html.dark .icon-moon { display: none; }
+html.dark .icon-sun { display: block; }
+html:not(.dark) .icon-moon { display: block; }
+html:not(.dark) .icon-sun { display: none; }
+
+/* --- Setting Sections --- */
+.setting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.group-header h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.group-header p {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* --- Custom Radio Cards --- */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.radio-card:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: color-mix(in srgb, var(--border-color) 70%, var(--accent-color));
+}
+
+.radio-card input[type="radio"] {
+  display: none; /* Hide default radio */
+}
+
+/* Selected State */
+.radio-card:has(input[type="radio"]:checked) {
+  border-color: var(--accent-color);
+  background-color: color-mix(in srgb, var(--bg-surface) 95%, var(--accent-color));
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Custom Radio Circle */
+.radio-indicator {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.radio-card input[type="radio"]:checked ~ .radio-indicator {
+  border-color: var(--accent-color);
+}
+
+.radio-card input[type="radio"]:checked ~ .radio-indicator::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+}
+
+/* --- Custom Toggle Switch (Checkbox) --- */
+.toggle-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggle-card:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+.toggle-input {
+  display: none;
+}
+
+.toggle-slider {
+  display: block;
+  width: 44px;
+  height: 24px;
+  background-color: var(--border-color);
+  border-radius: 100px;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+.toggle-slider::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.toggle-input:checked + .toggle-slider {
+  background-color: var(--accent-color);
+}
+
+.toggle-input:checked + .toggle-slider::after {
+  transform: translateX(20px);
+}
+
+/* --- Footer & Buttons --- */
+.footer {
+  margin-top: 4px;
+}
+
+.save-button {
+  width: 100%;
+  background-color: var(--accent-color);
+  color: var(--btn-text);
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.save-button:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.save-button:active {
+  transform: translateY(0);
+}
+
+/* State for showing success message inside the button */
+.save-button.success {
+  background-color: #10b981 !important; /* Always vivid green for success */
+  color: white !important;
+}
+
+.save-button.error {
+  background-color: #ef4444 !important; /* Red for error */
+  color: white !important;
+}
