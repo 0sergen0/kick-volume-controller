@@ -12,3 +12,4 @@ extension/firefox/js/background.bundle.js
 extension/firefox/js/contentScript.bundle.js
 extension/firefox/js/options.bundle.js
 extension/firefox/js/popup.bundle.js
+dist/

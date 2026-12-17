@@ -3,6 +3,7 @@ const ZERO_UNMUTE_VOLUME = 0.03;
 const VOLUME_KEY = "kickscroll:volume";
 const PLAYER_SELECTOR = "video#video-player, #injected-channel-player video, [data-player] video";
 const VOLUME_GROUP = '[class~="group/volume"]';
+const extensionApi = globalThis.browser ?? chrome;
 
 let settings = { mouseButton: "right", showPercentage: true };
 let savedVolume = readSavedVolume();
@@ -70,11 +71,11 @@ settingsMessageHolder.innerHTML = `
 settingsMessageHolder.querySelector(".settings-message-close").addEventListener("click", () => {
   settingsMessageHolder.style.opacity = "0";
   setTimeout(() => settingsMessageHolder.remove(), 500);
-  chrome.storage.local.set({ hasShownSettingsMessage: true });
+  extensionApi.storage.local.set({ hasShownSettingsMessage: true });
 });
 
 let showSettingsMessage = false;
-chrome.storage.local.get({ hasShownSettingsMessage: false }, (state) => {
+extensionApi.storage.local.get({ hasShownSettingsMessage: false }).then((state) => {
   showSettingsMessage = !state.hasShownSettingsMessage;
   if (activePlayer) attachSettingsMessage(activePlayer.holder);
 });
@@ -138,7 +139,8 @@ function setPlayerVolume(player, level, muted, rawLevel = null) {
     const handled = slider && !slider.dispatchEvent(new CustomEvent("kickscroll:set-player-volume", {
       bubbles: true,
       cancelable: true,
-      detail: effectiveLevel,
+      // Firefox only permits string details across the extension and page worlds.
+      detail: String(effectiveLevel),
     }));
     if (!handled && performance.now() < deadline) {
       requestAnimationFrame(apply);
@@ -271,8 +273,8 @@ window.addEventListener("wheel", (event) => {
   showPercentage(player, `${Math.round(targetLevel * 100)}%`);
 }, { capture: true, passive: false });
 
-chrome.storage.sync.get(settings, (loadedSettings) => { settings = loadedSettings; });
-chrome.runtime.onMessage.addListener((message) => {
+extensionApi.storage.sync.get(settings).then((loadedSettings) => { settings = loadedSettings; });
+extensionApi.runtime.onMessage.addListener((message) => {
   if (message.type === "SETTINGS_UPDATED") settings = message.settings;
 });
 

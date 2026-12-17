@@ -10,12 +10,26 @@ KickScroll is a browser extension that adds a custom volume control feature to [
 - **Volume Percentage UI**: See the exact volume level directly on the screen while adjusting.
 - **Modern Interface**: A sleek, card-based settings popup with built-in Dark/Light mode toggle.
 
-## 🛠️ Installation (Developer Mode)
+## 🛠️ Installation
+
+Download the ZIP for your browser from [GitHub Releases](https://github.com/0sergen0/kick-volume-controller/releases) and extract it.
 
 ### Chrome / Chromium Browsers (Edge, Brave, Opera)
 1. Open your browser and go to `chrome://extensions/`.
 2. Enable **Developer mode** in the top right corner.
 3. Click **Load unpacked** and select the folder containing this extension's files.
+
+### Firefox 142 or later
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on** and select `manifest.json` from the extracted Firefox ZIP.
+3. If Kick is already open, reload its tab. Firefox removes temporary add-ons when it restarts.
+
+The Firefox ZIP is unsigned. Permanent installation in standard Firefox requires [a Mozilla-signed copy](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/).
+
+### Build from source
+
+Run `python build.py` with Python 3.9 or later to create both browser ZIPs in `dist/`.
 
 ## 🚀 Usage
 1. Visit any stream on [Kick.com](https://kick.com).

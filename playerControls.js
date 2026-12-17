@@ -4,6 +4,7 @@ function applyPlayerVolume(event) {
       !slider.matches('[role="slider"]') ||
       !slider.closest('[class~="group/volume"]')) return;
 
+  if (typeof event.detail !== "string" || event.detail === "") return;
   const volume = Number(event.detail);
   const maximum = Number(slider.getAttribute("aria-valuemax"));
   if (!Number.isFinite(volume) || volume < 0 || volume > 1 || maximum <= 0) return;

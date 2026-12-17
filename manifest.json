@@ -4,12 +4,12 @@
   "version": "1.1",
   "description": "Customize volume control on Kick.com with configurable mouse buttons and scroll settings.",
   "icons": {
-    "48": "icons/kick_icon.png"
+    "225": "icons/kick_icon.png"
   },
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
-      "48": "icons/kick_icon.png"
+      "225": "icons/kick_icon.png"
     }
   },
   "content_scripts": [

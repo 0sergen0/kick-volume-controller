@@ -1,3 +1,5 @@
+const extensionApi = globalThis.browser ?? chrome;
+
 const DEFAULT_SETTINGS = {
   mouseButton: "right",
   showPercentage: true,
@@ -5,7 +7,7 @@ const DEFAULT_SETTINGS = {
 };
 
 // 1. Immediately apply theme to prevent flashing unstyled content
-chrome.storage.sync.get(['theme'], (result) => {
+extensionApi.storage.sync.get(['theme']).then((result) => {
   const currentTheme = result.theme || DEFAULT_SETTINGS.theme;
   if (currentTheme === 'dark') {
     document.documentElement.classList.add('dark');
@@ -17,7 +19,7 @@ chrome.storage.sync.get(['theme'], (result) => {
 // 2. DOM Ready Setup
 document.addEventListener("DOMContentLoaded", async () => {
   try {
-    const settings = await chrome.storage.sync.get(DEFAULT_SETTINGS);
+    const settings = await extensionApi.storage.sync.get(DEFAULT_SETTINGS);
 
     // Apply Radio Button State
     const mouseButtonInput = document.querySelector(
@@ -57,7 +59,7 @@ function toggleTheme() {
   }
 
   // Save preference quietly
-  chrome.storage.sync.set({ theme: newTheme });
+  extensionApi.storage.sync.set({ theme: newTheme });
 }
 
 // Visual feedback directly on the save button
@@ -88,16 +90,16 @@ async function saveSettings() {
     const mouseButton = document.querySelector('input[name="mouseButton"]:checked').value;
     const showPercentage = document.getElementById("showPercentage").checked;
 
-    await chrome.storage.sync.set({
+    await extensionApi.storage.sync.set({
       mouseButton,
       showPercentage
     });
 
     // Notify the content script (Kick page) that settings changed
-    const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+    const tabs = await extensionApi.tabs.query({ active: true, currentWindow: true });
     if (tabs[0]) {
       try {
-        await chrome.tabs.sendMessage(tabs[0].id, {
+        await extensionApi.tabs.sendMessage(tabs[0].id, {
           type: "SETTINGS_UPDATED",
           settings: { mouseButton, showPercentage },
         });
