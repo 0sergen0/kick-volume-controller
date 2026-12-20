@@ -1,4 +1,7 @@
 {
+  "background": {
+    "scripts": ["background.js"]
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "kickscroll@0sergen0.github.io",

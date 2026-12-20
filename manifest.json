@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "KickScroll - Control Volume on Kick.com",
-  "version": "1.1",
+  "version": "1.2",
   "description": "Customize volume control on Kick.com with configurable mouse buttons and scroll settings.",
   "icons": {
     "225": "icons/kick_icon.png"
@@ -26,5 +26,9 @@
       "run_at": "document_start"
     }
   ],
-  "permissions": ["storage", "tabs"]
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": ["*://kick.com/*"],
+  "permissions": ["storage", "tabs", "scripting", "declarativeNetRequest"]
 }

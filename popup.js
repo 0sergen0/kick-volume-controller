@@ -3,6 +3,7 @@ const extensionApi = globalThis.browser ?? chrome;
 const DEFAULT_SETTINGS = {
   mouseButton: "right",
   showPercentage: true,
+  disableChat: false,
   theme: "dark" // Default theme
 };
 
@@ -34,16 +35,44 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Apply Checkbox State
     document.getElementById("showPercentage").checked = settings.showPercentage;
+    document.getElementById("disableChat").checked = settings.disableChat;
 
     // Listeners
     document.getElementById("saveSettings").addEventListener("click", saveSettings);
     document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+    document.getElementById("disableChat").addEventListener("change", toggleChatRemoval);
+    document.getElementById("disableChat").disabled = false;
 
   } catch (error) {
     console.error("Error loading settings:", error);
     showButtonFeedback("Error loading settings", "error");
   }
 });
+
+async function toggleChatRemoval(event) {
+  const toggle = event.target;
+  const notice = document.getElementById("chatRefreshNotice");
+  const enabled = toggle.checked;
+  toggle.disabled = true;
+  notice.hidden = false;
+  notice.textContent = "Saving chat preference…";
+  try {
+    const result = await extensionApi.runtime.sendMessage({
+      type: "SET_CHAT_DISABLED",
+      enabled,
+    });
+    if (!result?.success) throw new Error(result?.error || "Could not save chat preference.");
+    notice.textContent = enabled
+      ? "Chat removal enabled. Refresh your open Kick tabs to apply this change."
+      : "Chat removal disabled. Refresh your open Kick tabs to load chat again.";
+  } catch (error) {
+    toggle.checked = !enabled;
+    notice.textContent = "Could not save chat preference. Please try again.";
+    console.error(error);
+  } finally {
+    toggle.disabled = false;
+  }
+}
 
 // Function to handle Dark/Light mode toggle
 function toggleTheme() {

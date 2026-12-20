@@ -1,0 +1,18 @@
+/* Covers server-rendered placeholders before hydration and all player modes. */
+#channel-chatroom,
+#chatroom-messages,
+#chat-expand-button,
+[data-testid="chatroom-messages"],
+[data-chat-entries],
+[aria-label="Resize chatroom"] {
+  display: none !important;
+}
+
+:root,
+[data-chat],
+#injected-channel-player,
+:fullscreen {
+  --chat-width: 0px !important;
+  --chat-width-saved: 0px !important;
+  --chat-column-width: 0px !important;
+}

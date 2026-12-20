@@ -8,6 +8,9 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent
 EXTENSION_FILES = (
+    "background.js",
+    "disableChat.js",
+    "disableChat.css",
     "icons/kick_icon.png",
     "playerControls.js",
     "popup.css",
@@ -37,6 +40,10 @@ def build_packages(output_dir: Path) -> None:
             for file in EXTENSION_FILES:
                 archive.write(ROOT / file, file)
         print(destination)
+        if browser == "firefox-unsigned":
+            xpi = destination.with_suffix(".xpi")
+            xpi.write_bytes(destination.read_bytes())
+            print(xpi)
 
 
 if __name__ == "__main__":

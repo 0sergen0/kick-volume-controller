@@ -248,6 +248,12 @@ html:not(.dark) .icon-sun { display: none; }
 }
 
 /* --- Footer & Buttons --- */
+.setting-notice {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
 .footer {
   margin-top: 4px;
 }

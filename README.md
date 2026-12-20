@@ -8,6 +8,7 @@ KickScroll is a browser extension that adds a custom volume control feature to [
 - **Remembered Volume**: Reopen Kick channels at the last selected volume. If you scroll down to zero, middle-click resumes at 3%.
 - **Visible Volume Slider**: Move the pointer over the player to see the volume slider alongside Kick's other controls.
 - **Volume Percentage UI**: See the exact volume level directly on the screen while adjusting.
+- **Remove Kick Chat**: Enable the switch under Display Option and refresh your Kick tabs to prevent chat components and live chat connections from starting. Applies to normal, theatre, and fullscreen views. Each switch change is saved immediately.
 - **Modern Interface**: A sleek, card-based settings popup with built-in Dark/Light mode toggle.
 
 ## 🛠️ Installation
@@ -30,6 +31,10 @@ The Firefox ZIP is unsigned. Permanent installation in standard Firefox requires
 ### Build from source
 
 Run `python build.py` with Python 3.9 or later to create both browser ZIPs in `dist/`.
+
+The build also produces an unsigned Firefox XPI. Chat removal blocks chat requests and prevents the chat components from mounting. Kick can still download shared JavaScript bundles containing chat definitions alongside other site features.
+
+Run `node --test tests/chatRemoval.test.cjs` to check chat component interception, request filters, setting persistence, and failure recovery.
 
 ## 🚀 Usage
 1. Visit any stream on [Kick.com](https://kick.com).
